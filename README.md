@@ -1,6 +1,12 @@
 # scrollytelling
 
-A Claude Code **skill** that builds premium *scrollytelling* hero pages for any brand. The style is the dark, minimal SaaS look of sites like Linear and Vercel:
+A Claude Code **skill** that builds premium *scrollytelling* hero pages for any brand. The style is the dark, minimal SaaS look of sites like Linear and Vercel.
+
+![Scrollytelling demo: seven scenes of the Nimbo demo page](docs/images/demo.gif)
+
+<sub>Demo page built with the skill for **Nimbo**, a fictional brand: [`demo/index.html`](demo/index.html).</sub>
+
+What the skill builds:
 
 - a **pinned full-screen stage**: the page scrolls, the screen stays,
 - a **playhead with a speed cap**: every scene plays in order, even if you jump to the bottom,
@@ -14,6 +20,25 @@ A Claude Code **skill** that builds premium *scrollytelling* hero pages for any 
 It works for plain HTML pages and inside existing React / Next / Vite projects.
 
 > 🇫🇷 Un skill Claude Code qui crée des pages d'accueil en *scrollytelling* (écran fixe, particules 3D qui changent de forme, textes révélés mot par mot) aux couleurs de n'importe quelle marque.
+
+## Scenes
+
+| | |
+|---|---|
+| ![Hero: headline inside a ring of particles](docs/images/0-hero.jpg) **0 · Hero.** Promise, two calls to action, a ring of particles. | ![Turn: one sentence above concentric ripples](docs/images/1-turn.jpg) **1 · Turn.** One sentence that starts the story. |
+| ![Step 1: globe of particles beside the text](docs/images/2-phase-1.jpg) **2 · Step 1.** The steps slide sideways; the figure counts up. | ![Step 2: four streams converging](docs/images/3-phase-2.jpg) **3 · Step 2.** A new particle shape for each step, with a UI chip. |
+| ![Step 3: funnel of particles](docs/images/4-phase-3.jpg) **4 · Step 3.** A funnel for qualification. | ![Live panel: clock and activity feed](docs/images/5-live.jpg) **5 · Live.** A real clock and a streaming demo feed. |
+| ![Finale: closing line inside a ring](docs/images/6-finale.jpg) **6 · Finale.** A flash on entry, then the closing call to action. | |
+
+## Try the demo
+
+```bash
+git clone https://github.com/cherizakaria00-gif/scrollytelling.git
+cd scrollytelling
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000/demo/> and scroll. To open a single scene directly, add `?beat=3`.
 
 ## Install
 
@@ -35,6 +60,8 @@ You can also call it directly with `/scrollytelling-hero`.
 ## What's inside
 
 ```
+demo/index.html                 # working demo (fictional brand "Nimbo")
+docs/images/                    # screenshots and GIF used in this README
 scrollytelling-hero/
 ├── SKILL.md                    # workflow Claude follows
 ├── assets/

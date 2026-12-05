@@ -44,8 +44,9 @@ export function Voyage({ lang }: { lang?: string }) {
 `mountVoyage` splits `[data-split]` headings by mutating the DOM. React does not like foreign DOM mutations on nodes it re-renders. Two safe options:
 1. Render the words yourself (preferred):
    ```tsx
+   // keep a real space between words: inline-block spans need whitespace to wrap onto new lines
    const Words = ({ text, i0 = 0, accent = false }) => <>{text.split(/\s+/).filter(Boolean).map((w, k) =>
-     <span key={k} className={`vw${accent ? " vw--accent" : ""}`} style={{ "--i": i0 + k } as any} aria-hidden="true">{w}</span>)}</>;
+     <span key={k}>{k > 0 && " "}<span className={`vw${accent ? " vw--accent" : ""}`} style={{ "--i": i0 + k } as any} aria-hidden="true">{w}</span></span>)}</>;
    <h1 className="vdisplay" aria-label={full}><Words text={pre} /> <Words text={acc} i0={count(pre)} accent /></h1>
    ```
    and do not put `data-split` on those headings.

@@ -95,7 +95,8 @@ export function mountVoyage(page, opts = {}) {
      many sites make <body> (or a wrapper) the scroll container (html/body height:100% + overflow),
      and then window.scrollY stays 0 forever. getBoundingClientRect works with any scroller. */
   const range = () => Math.max(1, track.offsetHeight - window.innerHeight);
-  const target = () => clamp(-track.getBoundingClientRect().top / range()) * BEATS;
+  let held = null;   // debug: freeze the story on a beat without scrolling
+  const target = () => (held != null ? held : clamp(-track.getBoundingClientRect().top / range()) * BEATS);
   const scroller = () => {
     for (let el = track.parentElement; el; el = el.parentElement) {
       const oy = getComputedStyle(el).overflowY;
@@ -183,6 +184,10 @@ export function mountVoyage(page, opts = {}) {
     // throttles rAF, e.g. a hidden preview pane, and screenshots lag behind)
     window.__voyage = {
       go(b) { scroller().scrollBy({ top: track.getBoundingClientRect().top + range() * (b / BEATS), behavior: "instant" }); h = b; scenes.forEach((sc) => (sc.p = h >= sc.s - 0.5 ? 1 : 0)); },
+      // hold(3): show beat 3 without scrolling (headless screenshots capture the page as if unscrolled,
+      // so a scrolled sticky stage would be off-frame); hold(null) gives control back to the scroll
+      fillFeed(n = 5) { for (let k = 0; k < n; k++) pushFeed(); },
+      hold(b) { held = b; if (b != null) { h = b; scenes.forEach((sc) => (sc.p = h >= sc.s - 0.5 ? 1 : 0)); } },
       get h() { return h; },
     };
   }

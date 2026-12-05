@@ -31,9 +31,9 @@
 .voyage-page .rv { --o: 0; --k: 5; --w: clamp(0, calc((var(--p, 1) - var(--o)) * var(--k)), 1);
   opacity: var(--w); transform: translate3d(0, calc((1 - var(--w)) * 16px), 0); }
 .voyage-page .vw { --o: calc(0.1 + var(--i, 0) * 0.055); --k: 6; --w: clamp(0, calc((var(--p, 1) - var(--o)) * var(--k)), 1);
-  display: inline-block; margin-right: 0.24em; opacity: var(--w);
+  display: inline-block; opacity: var(--w);
   transform: translate3d(0, calc((1 - var(--w)) * 0.4em), 0); filter: blur(calc((1 - var(--w)) * 6px)); }
-.voyage-page .vw:last-child { margin-right: 0; }
+/* words are separated by real spaces (needed for line wrapping), so no margin here */
 .voyage-page .vw--accent { font-family: var(--vg-font-accent); font-style: var(--vg-accent-style); color: var(--vg-accent); }
 .vo[data-done="true"] .rv, .vo[data-done="true"] .vw { transform: none; filter: none; }
 

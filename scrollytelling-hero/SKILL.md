@@ -35,7 +35,7 @@ Pick the beats (default: hero → turn → 3 phases → live → finale), one sh
 
 ### 4. Verify in the browser (desktop AND phone)
 Start the dev server, then check every beat. Useful facts:
-- Pass `debug: true` to `mountVoyage` while testing: `__voyage.go(3)` jumps to beat 3 and shows it immediately. Remove it after.
+- Pass `debug: true` to `mountVoyage` while testing: `__voyage.go(3)` scrolls to beat 3 and shows it immediately; `__voyage.hold(3)` shows beat 3 without scrolling (use this for headless Chrome screenshots, which capture the page as if unscrolled). Remove `debug` after.
 - A hidden/background preview pane throttles requestAnimationFrame to ~2 fps: the playhead then crawls and screenshots lag one step behind. Read state with JS (`__voyage.h`, scene `--p`) instead of trusting a single screenshot, and don't mistake this for a performance bug (check long tasks: there should be none).
 - Emulate a viewport that fits the pane (e.g. 1200×900), otherwise screenshots crop the right side. Screenshot-induced viewport changes alter the track height; fix the size first.
 - Check: no horizontal overflow on a 375px phone (`document.documentElement.scrollWidth === innerWidth`, and panel widths), text not covered by particles on phones, the "see how it works" button lands on the first phase, and the hand-off from the finale to the next section is smooth.

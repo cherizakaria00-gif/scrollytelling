@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nimbo — scrollytelling demo</title>
+  <meta name="description" content="Demo of the scrollytelling-hero skill with a fictional brand.">
+  <meta name="theme-color" content="#07070b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../scrollytelling-hero/assets/voyage.css">
+  <style>
+    html, body { margin: 0; background: #07070b; }
+    *, *::before, *::after { box-sizing: border-box; }
+    .voyage-page {
+      --vg-bg: #07070b;
+      --vg-accent: #9d8cff;
+      --vg-accent-ink: #0d0a1f;
+      --vg-font-accent: "Instrument Serif", Georgia, serif;
+      --vg-accent-style: italic;
+    }
+    .header { position: fixed; inset: 0 0 auto; z-index: 30; padding: 12px clamp(16px, 3vw, 40px); }
+    .header__bar { display: flex; align-items: center; gap: 24px; min-height: 56px; padding: 0 8px 0 18px; border-radius: 999px; border: 1px solid transparent;
+      transition: background-color .45s, border-color .45s, box-shadow .45s; }
+    .header.is-glass .header__bar { border-color: rgba(255,255,255,.13); background: linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.016) 46%, rgba(255,255,255,.03)), rgba(10,10,16,.62);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 18px 44px rgba(0,0,0,.45); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
+    .header__logo { display: flex; align-items: center; gap: 10px; font: 700 19px/1 Inter, sans-serif; color: #fff; text-decoration: none; margin-right: auto; }
+    .header__logo i { width: 22px; height: 22px; border-radius: 7px; background: conic-gradient(from 200deg, #9d8cff, #5ee1ff, #9d8cff); }
+    .header__nav { display: flex; gap: 22px; }
+    .header__nav a { color: rgba(236,236,239,.7); text-decoration: none; font: 500 14px/1 Inter, sans-serif; }
+    .header__nav a:hover { color: #fff; }
+    .header .vbtn { min-height: 40px; padding: 0 18px; font-size: 14px; }
+    @media (max-width: 900px) { .header__nav { display: none; } }
+    .after { padding: 140px 24px; text-align: center; color: rgba(236,236,239,.55); font: 400 15px/1.6 Inter, sans-serif; }
+    .after b { display: block; margin-bottom: 8px; color: #fff; font-weight: 300; font-size: 28px; letter-spacing: -.02em; }
+  </style>
+</head>
+<body>
+  <div class="voyage-page" data-voyage>
+    <header class="header" id="header">
+      <div class="header__bar">
+        <a class="header__logo" href="#"><i></i>Nimbo</a>
+        <nav class="header__nav"><a href="#">Product</a><a href="#">How it works</a><a href="#">Customers</a><a href="#">Pricing</a></nav>
+        <a class="vbtn vbtn--primary" href="#">Start free</a>
+      </div>
+    </header>
+
+    <section class="voyage" aria-label="Nimbo">
+      <div class="voyage__stage">
+        <canvas class="voyage__canvas" aria-hidden="true"></canvas>
+
+        <div class="vo vo--hero" data-scene="0">
+          <p class="vbadge rv" style="--o:.02"><i></i>Fictional brand · demo</p>
+          <h1 class="vdisplay" data-split>Every customer question, <span class="accent">answered in seconds.</span></h1>
+          <p class="vlead rv" style="--o:.58">Nimbo reads your docs, past tickets and product data, then answers customers on chat, email and WhatsApp — and hands the tricky ones to your team with full context.</p>
+          <div class="vactions rv" style="--o:.72">
+            <a class="vbtn vbtn--primary" href="#">Start free <span class="vbtn__ico"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+            <a class="vbtn vbtn--ghost" href="#how" data-voyage-go="2">See how it works</a>
+          </div>
+          <p class="vmicro rv" style="--o:.84">Demo page for the scrollytelling-hero skill. Brand, figures and feed are fictional.</p>
+        </div>
+
+        <div class="vo vo--turn" data-scene="1">
+          <h2 class="vdisplay vdisplay--md" data-split>Every ticket starts with a single message.</h2>
+        </div>
+
+        <div class="vo vo--phases" data-scene="2" data-span="3" id="how">
+          <div class="vtrack">
+            <article class="vphase" style="--i:0">
+              <p class="vphase__kicker">Step 01 · Learn</p>
+              <h2 class="vphase__title">Your knowledge, in one place.</h2>
+              <p class="vphase__text">Help center, PDFs, old tickets and product data are indexed in minutes, in every language your customers speak.</p>
+              <div class="vphase__note"><b data-figure="30">30</b><span>Languages<i>docs · tickets · data</i></span></div>
+              <span class="vrule"><span></span></span>
+            </article>
+            <article class="vphase" style="--i:1">
+              <p class="vphase__kicker">Step 02 · Answer</p>
+              <h2 class="vphase__title">Chat, email and WhatsApp, at once.</h2>
+              <p class="vphase__text">One assistant on every channel, with your tone of voice and your rules about what it may promise.</p>
+              <div class="vphase__note"><b data-figure="3">3</b><span>Channels<i>chat · email · whatsapp</i></span></div>
+              <span class="vrule"><span></span></span>
+            </article>
+            <article class="vphase" style="--i:2">
+              <p class="vphase__kicker">Step 03 · Escalate</p>
+              <h2 class="vphase__title">Hard cases reach a human, with context.</h2>
+              <p class="vphase__text">When it is not sure, Nimbo routes the conversation to the right person with a summary and the next best step.</p>
+              <div class="vphase__note"><b data-figure="24/7">24/7</b><span>Coverage<i>route · summarize</i></span></div>
+              <span class="vrule"><span></span></span>
+            </article>
+          </div>
+          <div class="vcallouts" aria-hidden="true">
+            <div class="vcallout" style="--c:0"><i></i><span>Indexed · Return policy (FR, EN, AR)</span><em>Doc 1 of 412</em></div>
+            <div class="vcallout" style="--c:1"><i></i><span>WhatsApp · “Where is my order?”</span><em>Answered in 4s</em></div>
+            <div class="vcallout" style="--c:2"><i class="hot"></i><span>Escalated · Billing dispute</span><em>To: Sara, Finance</em></div>
+          </div>
+        </div>
+
+        <div class="vo vo--wave" data-scene="5">
+          <div class="vwave">
+            <div>
+              <h2 class="vdisplay vdisplay--md" data-split>While you read this, <span class="accent">customers are still waiting.</span></h2>
+              <div class="vactions vactions--start rv" style="--o:.6">
+                <a class="vbtn vbtn--primary" href="#">Start free <span class="vbtn__ico"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+                <a class="vbtn vbtn--ghost" href="#">Book a demo</a>
+              </div>
+            </div>
+            <div class="vpanel-col">
+              <div class="vclock rv" style="--o:.25">
+                <p class="vclock__head"><i></i>Live inbox</p>
+                <div class="vclock__grid">
+                  <div><span>Time since you arrived</span><b class="hot" data-elapsed>00:00</b></div>
+                  <div><span>Your team's next shift starts in</span><b data-countdown="2700">45:00</b><small>until then, Nimbo answers</small></div>
+                </div>
+                <p class="vclock__src">Illustrative panel: the clock is real, the feed below is a demo.</p>
+              </div>
+              <div class="vfeed rv" style="--o:.4">
+                <p>Activity · demo</p>
+                <ul data-feed aria-hidden="true"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vo vo--finale" data-scene="6">
+          <h2 class="vdisplay vdisplay--md" data-split>Thousands of questions. <span class="accent">One calm inbox.</span></h2>
+          <div class="vfinale__gap"></div>
+          <div class="vactions rv" style="--o:.62">
+            <a class="vbtn vbtn--primary" href="#">Start free <span class="vbtn__ico"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+            <a class="vbtn vbtn--ghost" href="#">See pricing</a>
+          </div>
+        </div>
+
+        <div class="voyage__flash" aria-hidden="true"></div>
+        <div class="voyage__progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <div class="after"><b>The rest of the page continues here.</b>Normal sections scroll as usual after the story.</div>
+  </div>
+
+  <script type="module">
+    import { mountVoyage } from "../scrollytelling-hero/assets/voyage-engine.js";
+    const params = new URLSearchParams(location.search);
+    mountVoyage(document.querySelector("[data-voyage]"), {
+      shapes: ["ring", "ripples", "globe", "streams", "funnel", "wave", "ring-final"],
+      colors: { base: "#dedbe8", accent: "#9d8cff" },
+      liveScene: 5,
+      debug: params.has("beat"),
+      feed: [
+        ["CHAT", "“Can I change my delivery address?” · answered"],
+        ["EMAIL", "refund request · policy applied"],
+        ["WHATSAPP", "“Do you ship to Casablanca?” · answered"],
+        ["ROUTE", "billing dispute → Finance", true],
+        ["CHAT", "“How do I reset my password?” · answered"],
+        ["SUMMARY", "3 tickets merged · same bug"],
+        ["ROUTE", "VIP customer → Account manager", true],
+      ],
+    });
+    const header = document.getElementById("header");
+    const sync = () => header.classList.toggle("is-glass", document.querySelector(".voyage").getBoundingClientRect().top < -10);
+    addEventListener("scroll", sync, { passive: true, capture: true });
+    sync();
+    // ?beat=3 jumps straight to a scene (used to take the README screenshots)
+    if (params.has("beat")) {
+      const b = +params.get("beat");
+      window.__voyage.hold(b);
+      window.__voyage.fillFeed(6);
+      header.classList.toggle("is-glass", b > 0);
+    }
+  </script>
+</body>
+</html>
