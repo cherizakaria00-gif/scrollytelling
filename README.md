@@ -79,3 +79,7 @@ mountVoyage(document.querySelector("[data-voyage]"), {
 
 - The engine reads scroll progress with `getBoundingClientRect()`, so it also works when `<body>` or a wrapper is the scroll container.
 - The skill reproduces a **style and mechanics**. When the request is to imitate another site, it uses your brand and your copy, never another company's name, logo or text.
+
+## License
+
+[MIT](LICENSE)
