@@ -1,0 +1,186 @@
+/* ============ VOYAGE — scrollytelling hero styles ============
+   Brand it by overriding the variables on .voyage-page (colors, fonts). Nothing else needs to change.
+   The engine writes --p (entry 0→1) and --out (exit 0→1) on each .vo, --q on the multi-beat scene,
+   --f on .voyage__flash, --prog on .voyage__progress.
+   Without JS or with reduced motion: no data-mode="live", scenes stack as normal sections. */
+.voyage-page {
+  --vg-bg: #08090b;
+  --vg-accent: #ff4a3d;
+  --vg-accent-ink: #0b0b0c;            /* text color on the accent button */
+  --vg-text: #ececef;
+  --vg-text-2: rgba(236, 236, 239, 0.62);
+  --vg-line: rgba(255, 255, 255, 0.12);
+  --vg-panel: rgba(10, 10, 13, 0.72);
+  --vg-font: "Inter", system-ui, sans-serif;
+  --vg-font-display: var(--vg-font);
+  --vg-font-accent: var(--vg-font-display);  /* e.g. "Instrument Serif", Georgia, serif for an italic accent */
+  --vg-accent-style: normal;                  /* italic when using a serif accent */
+  --vg-display-weight: 300;
+  --vg-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --vg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --vg-per: 115;                              /* scroll length of one beat, in % of the viewport */
+  position: relative;
+  color: var(--vg-text);
+  font-family: var(--vg-font);
+}
+.voyage { position: relative; }
+.voyage__stage { position: relative; isolation: isolate; }
+.voyage__canvas, .voyage__flash, .voyage__progress { display: none; }
+
+/* ---------- reveals driven by --p ---------- */
+.voyage-page .rv { --o: 0; --k: 5; --w: clamp(0, calc((var(--p, 1) - var(--o)) * var(--k)), 1);
+  opacity: var(--w); transform: translate3d(0, calc((1 - var(--w)) * 16px), 0); }
+.voyage-page .vw { --o: calc(0.1 + var(--i, 0) * 0.055); --k: 6; --w: clamp(0, calc((var(--p, 1) - var(--o)) * var(--k)), 1);
+  display: inline-block; margin-right: 0.24em; opacity: var(--w);
+  transform: translate3d(0, calc((1 - var(--w)) * 0.4em), 0); filter: blur(calc((1 - var(--w)) * 6px)); }
+.voyage-page .vw:last-child { margin-right: 0; }
+.voyage-page .vw--accent { font-family: var(--vg-font-accent); font-style: var(--vg-accent-style); color: var(--vg-accent); }
+.vo[data-done="true"] .rv, .vo[data-done="true"] .vw { transform: none; filter: none; }
+
+/* ---------- scenes ---------- */
+.vo { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: clamp(96px, 14vh, 140px) clamp(20px, 5vw, 72px); text-align: center; }
+.vdisplay { margin: 0; max-width: 15em; font-family: var(--vg-font-display); font-weight: var(--vg-display-weight);
+  font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; color: #fff; }
+.vdisplay--md { font-size: clamp(2.3rem, 4.4vw, 4rem); max-width: 16em; }
+.vbadge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 26px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--vg-accent) 30%, transparent); background: color-mix(in srgb, var(--vg-accent) 8%, transparent);
+  font: 600 10.5px/1.4 var(--vg-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--vg-accent); }
+.vbadge i { width: 6px; height: 6px; border-radius: 50%; background: var(--vg-accent); box-shadow: 0 0 10px var(--vg-accent); animation: vg-blink 1.6s ease-in-out infinite; }
+.vlead { max-width: 36em; margin: 26px auto 0; font-size: clamp(15px, 1.2vw, 17.5px); line-height: 1.65; color: var(--vg-text-2); text-wrap: pretty; }
+.vmicro { margin: 18px 0 0; font-size: 11.5px; color: color-mix(in srgb, var(--vg-text) 45%, transparent); max-width: 46em; }
+.vactions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+.vactions--start { justify-content: flex-start; }
+
+/* pill buttons */
+.vbtn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 26px; border-radius: 999px;
+  font: 500 15px/1 var(--vg-font); text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: transform 0.3s var(--vg-ease), background-color 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.vbtn:hover { transform: translateY(-2px); }
+.vbtn--primary { padding: 0 8px 0 26px; background: var(--vg-accent); color: var(--vg-accent-ink); font-weight: 600;
+  box-shadow: 0 0 32px color-mix(in srgb, var(--vg-accent) 28%, transparent); }
+.vbtn--primary:hover { box-shadow: 0 0 48px color-mix(in srgb, var(--vg-accent) 45%, transparent); }
+.vbtn__ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(0, 0, 0, 0.14); transition: transform 0.3s var(--vg-ease); }
+.vbtn__ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vbtn--primary:hover .vbtn__ico { transform: rotate(45deg); }
+.vbtn--ghost { color: var(--vg-text); border-color: var(--vg-line);
+  background: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015)), var(--vg-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); }
+.vbtn--ghost:hover { border-color: rgba(255, 255, 255, 0.24); }
+
+/* phases (multi-beat scene) */
+.vtrack { display: grid; gap: 64px; width: 100%; max-width: 680px; margin: 0 auto; text-align: left; }
+.vphase__kicker { margin: 0; font: 700 11.5px/1 var(--vg-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--vg-accent); }
+.vphase__title { margin: 18px 0 0; font-family: var(--vg-font-display); font-weight: var(--vg-display-weight); font-size: clamp(2.2rem, 4.2vw, 3.7rem);
+  line-height: 1.06; letter-spacing: -0.035em; color: #fff; text-wrap: balance; }
+.vphase__text { max-width: 28em; margin: 18px 0 0; font-size: 16.5px; line-height: 1.6; color: var(--vg-text-2); text-wrap: pretty; }
+.vphase__note { display: flex; align-items: baseline; gap: 16px; margin-top: 34px; }
+.vphase__note b { font-family: var(--vg-font-display); font-weight: var(--vg-display-weight); font-size: clamp(3.4rem, 6vw, 5.2rem);
+  line-height: 1; letter-spacing: -0.04em; color: #fff; font-variant-numeric: tabular-nums; }
+.vphase__note span { display: grid; gap: 6px; font: 500 11.5px/1.4 var(--vg-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--vg-text-2); }
+.vphase__note i { font-style: normal; color: var(--vg-accent); letter-spacing: 0.06em; text-transform: none; }
+.vrule { position: relative; display: block; width: min(620px, 100%); height: 1px; margin-top: 16px; background: rgba(255, 255, 255, 0.2); }
+.vrule::after { content: ""; position: absolute; top: -5px; right: 0; width: 9px; height: 11px; border-top: 1px solid rgba(255, 255, 255, 0.6); border-right: 1px solid rgba(255, 255, 255, 0.6); }
+.vrule > span { position: absolute; inset: 0 auto 0 0; width: calc(var(--fill, 1) * 100%); background: var(--vg-accent); box-shadow: 0 0 12px var(--vg-accent); }
+
+.vcallouts { display: none; }
+.vcallout { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--vg-line);
+  background: var(--vg-panel); backdrop-filter: blur(10px); font: 500 12px/1.2 var(--vg-mono); white-space: nowrap; }
+.vcallout i { width: 7px; height: 7px; border-radius: 50%; background: var(--vg-text-2); }
+.vcallout i.hot { background: var(--vg-accent); box-shadow: 0 0 10px var(--vg-accent); }
+.vcallout em { font-style: normal; color: var(--vg-text-2); padding-left: 10px; border-left: 1px solid var(--vg-line); }
+
+/* live scene: headline + clock panel + feed. minmax(0,…) everywhere: nowrap feed lines would
+   otherwise widen the grid past the phone screen */
+.vwave { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 5vw, 72px); align-items: center; width: min(1180px, 100%); text-align: left; }
+.vwave > * { min-width: 0; }
+.vo--wave .vdisplay { text-align: left; }
+.vpanel-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.vclock, .vfeed { border: 1px solid var(--vg-line); border-radius: 20px; padding: 18px 20px 16px;
+  background: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01) 46%), var(--vg-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.45); backdrop-filter: blur(12px); }
+.vclock__head { display: flex; align-items: center; gap: 10px; margin: 0; font: 700 11.5px/1 var(--vg-mono); letter-spacing: 0.18em; text-transform: uppercase; }
+.vclock__head i { width: 8px; height: 8px; border-radius: 50%; background: var(--vg-accent); box-shadow: 0 0 12px var(--vg-accent); animation: vg-blink 1.4s ease-in-out infinite; }
+.vclock__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 16px; }
+.vclock__grid span { display: block; font: 500 10.5px/1.45 var(--vg-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--vg-text-2); }
+.vclock__grid b { display: block; margin-top: 8px; font-family: var(--vg-font-display); font-weight: var(--vg-display-weight); font-size: clamp(2.2rem, 3.4vw, 2.9rem);
+  line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #fff; }
+.vclock__grid b.hot { color: var(--vg-accent); }
+.vclock__grid small { display: block; margin-top: 6px; font: 400 11px/1.4 var(--vg-mono); color: var(--vg-text-2); }
+.vclock__src { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--vg-line); font: 400 10.5px/1.5 var(--vg-mono); color: color-mix(in srgb, var(--vg-text) 42%, transparent); }
+.vfeed > p { margin: 0 0 8px; font: 700 10.5px/1 var(--vg-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--vg-text-2); }
+.vfeed ul { list-style: none; margin: 0; padding: 0; height: 128px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
+  mask-image: linear-gradient(180deg, transparent, #000 45%); -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%); }
+.vfeed li { font: 400 12px/1.45 var(--vg-mono); color: var(--vg-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: vg-line 0.45s var(--vg-ease) both; }
+.vfeed li b { font-weight: 600; color: var(--vg-text); }
+.vfeed li b.hot { color: var(--vg-accent); }
+
+.vfinale__gap { height: clamp(140px, 28vh, 300px); }   /* leaves room for the final ring in the middle */
+
+@keyframes vg-blink { 50% { opacity: 0.35; } }
+@keyframes vg-line { from { opacity: 0; transform: translateY(8px); } }
+
+/* ============ LIVE MODE ============ */
+.voyage-page[data-mode="live"] .voyage { height: calc(var(--beats, 6) * var(--vg-per) * 1lvh + 100lvh); }
+.voyage-page[data-mode="live"] .voyage__stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+.voyage-page[data-mode="live"] .voyage__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.voyage-page[data-mode="live"] .voyage__stage::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(80% 60% at 50% 45%, color-mix(in srgb, var(--vg-bg) 20%, transparent), color-mix(in srgb, var(--vg-bg) 85%, transparent)); }
+.voyage-page[data-mode="live"] .voyage__stage::after { content: ""; position: absolute; inset: auto 0 0; height: 16vh; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--vg-bg)); }
+.voyage-page[data-mode="live"] .vo { position: absolute; inset: 0; pointer-events: none;
+  opacity: calc(1 - var(--out, 0)); transform: translate3d(0, calc(var(--out, 0) * -28px), 0) scale(calc(1 - var(--out, 0) * 0.03)); }
+.voyage-page[data-mode="live"] .vo[data-shown="false"] { visibility: hidden; }
+.voyage-page[data-mode="live"] .vo[data-active="true"] { pointer-events: auto; }
+
+.voyage-page[data-mode="live"] .vo--phases { align-items: flex-start; padding-inline: clamp(20px, 8vw, 128px); opacity: calc(var(--p, 0) * (1 - var(--out, 0))); }
+.voyage-page[data-mode="live"] .vtrack { position: relative; width: min(600px, 50vw); height: 100%; margin: 0; }
+.voyage-page[data-mode="live"] .vphase { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  --d: calc(var(--i) - var(--q, 0)); opacity: clamp(0, calc(1 - max(var(--d), calc(var(--d) * -1)) * 1.6), 1);
+  transform: translate3d(calc(var(--d) * 105%), 0, 0); }
+.voyage-page[data-mode="live"] .vphase .vrule > span { --fill: clamp(0, calc(1 - max(var(--d), calc(var(--d) * -1))), 1); }
+.voyage-page[data-mode="live"] .vcallouts { display: block; position: absolute; inset: 0; pointer-events: none; }
+.voyage-page[data-mode="live"] .vcallout { position: absolute; right: clamp(24px, 6vw, 96px); top: 24%;
+  --d: calc(var(--c) - var(--q, 0)); opacity: clamp(0, calc(1 - max(var(--d), calc(var(--d) * -1)) * 2.2), 1);
+  transform: translate3d(0, calc(var(--d) * 40px), 0); }
+
+.voyage-page[data-mode="live"] .voyage__flash { display: block; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: radial-gradient(60% 60% at 50% 50%, #fff, color-mix(in srgb, var(--vg-accent) 55%, #fff) 55%, var(--vg-accent)); opacity: var(--f, 0); }
+.voyage-page[data-mode="live"] .voyage__progress { display: block; position: absolute; left: clamp(14px, 2.4vw, 32px); top: 50%; z-index: 4;
+  width: 2px; height: 120px; translate: 0 -50%; background: var(--vg-line); }
+.voyage__progress > span { position: absolute; inset: 0 0 auto; height: calc(var(--prog, 0) * 100%); background: var(--vg-accent); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+  .vwave { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .voyage-page[data-mode="live"] .vo--wave { justify-content: flex-start; padding-top: 12vh; }
+  .voyage-page[data-mode="live"] .vtrack { width: 100%; }
+  .voyage-page[data-mode="live"] .vo--phases { padding-inline: 24px; }
+  .voyage-page[data-mode="live"] .vcallouts, .voyage-page[data-mode="live"] .voyage__progress { display: none; }
+}
+@media (max-width: 640px) {
+  .vdisplay { font-size: clamp(2.1rem, 9.6vw, 2.8rem); line-height: 1.14; }
+  .vdisplay--md { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .vlead { font-size: 15px; margin-top: 18px; }
+  .vmicro { display: none; }
+  .vactions { flex-direction: column; align-items: stretch; width: 100%; max-width: 380px; margin: 26px auto 0; }
+  .vactions--start { margin-inline: 0; }
+  .vphase__title { font-size: clamp(2rem, 8.6vw, 2.6rem); }
+  .vphase__text { font-size: 15px; }
+  .vphase__note { margin-top: 24px; }
+  .vphase__note b { font-size: 3rem; }
+  .vclock { padding: 14px 16px 12px; }
+  .vclock__src { display: none; }
+  .vfeed ul { height: 84px; }
+  /* phones: text at the top, particles in the lower part (particles.js puts side shapes there) */
+  .voyage-page[data-mode="live"] .vphase { justify-content: flex-start; padding-top: 13vh; }
+  .voyage-page[data-mode="live"] .vo--wave { padding-top: 10vh; }
+  .voyage-page[data-mode="live"] .vo--wave .vactions { display: none; }
+}
+@media (max-height: 760px) and (min-width: 1025px) {
+  .vdisplay { font-size: clamp(2.3rem, 4.4vw, 3.9rem); }
+  .vmicro { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voyage-page .rv, .voyage-page .vw { opacity: 1 !important; transform: none !important; filter: none !important; }
+}

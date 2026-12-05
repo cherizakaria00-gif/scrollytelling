@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Brand] — [one-line promise]</title>
+  <meta name="description" content="[one-sentence description]">
+  <meta name="theme-color" content="#08090b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="voyage.css">
+  <style>
+    /* page shell — keep it minimal; the hero carries the page */
+    html, body { margin: 0; background: #08090b; }
+    *, *::before, *::after { box-sizing: border-box; }
+    .voyage-page {
+      /* BRAND: override the variables here (see voyage.css for the full list) */
+      --vg-bg: #08090b;
+      --vg-accent: #ff4a3d;
+      --vg-accent-ink: #0b0b0c;
+    }
+    .header { position: fixed; inset: 0 0 auto; z-index: 30; padding: 12px clamp(16px, 3vw, 40px); }
+    .header__bar { display: flex; align-items: center; gap: 24px; min-height: 56px; padding: 0 8px 0 18px; border-radius: 999px; border: 1px solid transparent;
+      transition: background-color .45s, border-color .45s, box-shadow .45s, backdrop-filter .45s; }
+    .header.is-glass .header__bar { border-color: rgba(255,255,255,.13); background: linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.016) 46%, rgba(255,255,255,.03)), rgba(10,10,13,.62);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 18px 44px rgba(0,0,0,.45); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
+    .header__logo { font: 700 19px/1 Inter, sans-serif; color: #fff; text-decoration: none; margin-right: auto; }
+    .header__nav { display: flex; gap: 22px; }
+    .header__nav a { color: rgba(236,236,239,.7); text-decoration: none; font: 500 14px/1 Inter, sans-serif; }
+    .header__nav a:hover { color: #fff; }
+    .header .vbtn { min-height: 40px; padding: 0 18px; font-size: 14px; }
+    @media (max-width: 900px) { .header__nav { display: none; } }
+    .after { padding: 120px 24px; text-align: center; color: rgba(236,236,239,.6); font-family: Inter, sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="voyage-page" data-voyage>
+    <header class="header" id="header">
+      <div class="header__bar">
+        <a class="header__logo" href="#">[Brand]</a>
+        <nav class="header__nav"><a href="#">[Nav 1]</a><a href="#">[Nav 2]</a><a href="#">[Nav 3]</a><a href="#">[Nav 4]</a></nav>
+        <a class="vbtn vbtn--primary" href="#">[Primary CTA]</a>
+      </div>
+    </header>
+
+    <section class="voyage" aria-label="[Brand]">
+      <div class="voyage__stage">
+        <canvas class="voyage__canvas" aria-hidden="true"></canvas>
+
+        <!-- 0 · HERO: promise + 2 CTAs. Accent words go inside <span class="accent"> -->
+        <div class="vo vo--hero" data-scene="0">
+          <p class="vbadge rv" style="--o:.02"><i></i>[Short badge]</p>
+          <h1 class="vdisplay" data-split>[Promise, first part] <span class="accent">[accent words]</span></h1>
+          <p class="vlead rv" style="--o:.58">[Two-sentence explanation of what the product does for whom.]</p>
+          <div class="vactions rv" style="--o:.72">
+            <a class="vbtn vbtn--primary" href="#">[Primary CTA] <span class="vbtn__ico"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+            <a class="vbtn vbtn--ghost" href="#how" data-voyage-go="2">[See how it works]</a>
+          </div>
+          <p class="vmicro rv" style="--o:.84">[Reassurance microcopy]</p>
+        </div>
+
+        <!-- 1 · TURN: one sentence that sets up the story -->
+        <div class="vo vo--turn" data-scene="1">
+          <h2 class="vdisplay vdisplay--md" data-split>[Everything starts with … one short sentence.]</h2>
+        </div>
+
+        <!-- 2→4 · PHASES: one multi-beat scene (data-span = number of phases), slides sideways -->
+        <div class="vo vo--phases" data-scene="2" data-span="3" id="how">
+          <div class="vtrack">
+            <article class="vphase" style="--i:0">
+              <p class="vphase__kicker">[Step 01 · Name]</p>
+              <h2 class="vphase__title">[Outcome of step 1.]</h2>
+              <p class="vphase__text">[One or two sentences.]</p>
+              <div class="vphase__note"><b data-figure="[12]">[12]</b><span>[Figure label]<i>[mono · tags]</i></span></div>
+              <span class="vrule"><span></span></span>
+            </article>
+            <article class="vphase" style="--i:1">
+              <p class="vphase__kicker">[Step 02 · Name]</p>
+              <h2 class="vphase__title">[Outcome of step 2.]</h2>
+              <p class="vphase__text">[One or two sentences.]</p>
+              <div class="vphase__note"><b data-figure="[47%]">[47%]</b><span>[Figure label]<i>[mono · tags]</i></span></div>
+              <span class="vrule"><span></span></span>
+            </article>
+            <article class="vphase" style="--i:2">
+              <p class="vphase__kicker">[Step 03 · Name]</p>
+              <h2 class="vphase__title">[Outcome of step 3.]</h2>
+              <p class="vphase__text">[One or two sentences.]</p>
+              <div class="vphase__note"><b data-figure="[14d]">[14d]</b><span>[Figure label]<i>[mono · tags]</i></span></div>
+              <span class="vrule"><span></span></span>
+            </article>
+          </div>
+          <div class="vcallouts" aria-hidden="true">
+            <div class="vcallout" style="--c:0"><i></i><span>[UI chip for step 1]</span><em>[1 of 52]</em></div>
+            <div class="vcallout" style="--c:1"><i></i><span>[UI chip for step 2]</span><em>[1 of 184]</em></div>
+            <div class="vcallout" style="--c:2"><i class="hot"></i><span>[UI chip for step 3]</span><em>[1 of 19]</em></div>
+          </div>
+        </div>
+
+        <!-- 5 · LIVE: urgency headline + clock panel + streaming feed -->
+        <div class="vo vo--wave" data-scene="5">
+          <div class="vwave">
+            <div>
+              <h2 class="vdisplay vdisplay--md" data-split>[While you read this,] <span class="accent">[the problem keeps happening.]</span></h2>
+              <div class="vactions vactions--start rv" style="--o:.6">
+                <a class="vbtn vbtn--primary" href="#">[Primary CTA] <span class="vbtn__ico"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+                <a class="vbtn vbtn--ghost" href="#">[Talk to us]</a>
+              </div>
+            </div>
+            <div class="vpanel-col">
+              <div class="vclock rv" style="--o:.25">
+                <p class="vclock__head"><i></i>[Live panel title]</p>
+                <div class="vclock__grid">
+                  <div><span>[Time since you arrived]</span><b class="hot" data-elapsed>00:00</b></div>
+                  <div><span>[Countdown label]</span><b data-countdown="3600">60:00</b><small>[note]</small></div>
+                </div>
+                <p class="vclock__src">[Source of any statistic shown, or remove this line]</p>
+              </div>
+              <div class="vfeed rv" style="--o:.4">
+                <p>[Activity · demo]</p>
+                <ul data-feed aria-hidden="true"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 · FINALE: closing line, empty gap for the ring, CTAs. Entering it fires the flash -->
+        <div class="vo vo--finale" data-scene="6">
+          <h2 class="vdisplay vdisplay--md" data-split>[Closing line,] <span class="accent">[accent ending.]</span></h2>
+          <div class="vfinale__gap"></div>
+          <div class="vactions rv" style="--o:.62">
+            <a class="vbtn vbtn--primary" href="#">[Primary CTA] <span class="vbtn__ico"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
+            <a class="vbtn vbtn--ghost" href="#">[Secondary CTA]</a>
+          </div>
+        </div>
+
+        <div class="voyage__flash" aria-hidden="true"></div>
+        <div class="voyage__progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <div class="after">[The rest of the page continues here as normal sections]</div>
+  </div>
+
+  <script type="module">
+    import { mountVoyage } from "./voyage-engine.js";
+    mountVoyage(document.querySelector("[data-voyage]"), {
+      shapes: ["ring", "ripples", "globe", "streams", "funnel", "wave", "ring-final"],   // one per beat (0…6)
+      colors: { base: "#dcdcdf", accent: "#ff4a3d" },
+      liveScene: 5,
+      feed: [
+        ["EVENT", "[something happened]"],
+        ["EVENT", "[something else happened]"],
+        ["WIN", "[a good outcome]", true],
+      ],
+    });
+    // glass header once the page has scrolled (works whatever element scrolls)
+    const header = document.getElementById("header");
+    const sync = () => header.classList.toggle("is-glass", document.querySelector(".voyage").getBoundingClientRect().top < -10);
+    addEventListener("scroll", sync, { passive: true, capture: true });
+    sync();
+  </script>
+</body>
+</html>
