@@ -4,6 +4,8 @@ A Claude Code **skill** that builds premium *scrollytelling* hero pages for any 
 
 ![Scrollytelling demo: seven scenes of the Nimbo demo page](docs/images/demo.gif)
 
+**[▶ Live demo](https://cherizakaria00-gif.github.io/scrollytelling/demo/)**: scroll through it in your browser.
+
 <sub>Demo page built with the skill for **Nimbo**, a fictional brand: [`demo/index.html`](demo/index.html).</sub>
 
 What the skill builds:
@@ -32,13 +34,15 @@ It works for plain HTML pages and inside existing React / Next / Vite projects.
 
 ## Try the demo
 
+Online: <https://cherizakaria00-gif.github.io/scrollytelling/demo/>
+
 ```bash
 git clone https://github.com/cherizakaria00-gif/scrollytelling.git
 cd scrollytelling
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/demo/> and scroll. To open a single scene directly, add `?beat=3`.
+Or run it locally: open <http://localhost:8000/demo/> and scroll. To open a single scene directly, add `?beat=3`.
 
 ## Install
 
